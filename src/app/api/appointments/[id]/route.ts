@@ -7,7 +7,7 @@ import { AppointmentStatus } from '@prisma/client'
 
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  context: { params: { id: string } } // context contains params
 ) {
   try {
     const session = await getServerSession(authOptions)
@@ -26,8 +26,11 @@ export async function PATCH(
       )
     }
 
+    // Await params before using
+    const { id } = await context.params
+
     const appointment = await prisma.appointment.update({
-      where: { id: params.id },
+      where: { id },
       data: { status },
       include: {
         patient: {

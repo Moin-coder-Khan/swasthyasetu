@@ -84,13 +84,40 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    // Check if patient exists
+    const patient = await prisma.user.findUnique({
+      where: { id: patientId }
+    })
+
+    if (!patient) {
+      return NextResponse.json(
+        { error: 'Patient not found' },
+        { status: 404 }
+      )
+    }
+
+    // Check if doctor exists and has the DOCTOR role
+    const doctor = await prisma.user.findFirst({
+      where: { 
+        id: doctorId,
+        role: 'DOCTOR'
+      }
+    })
+
+    if (!doctor) {
+      return NextResponse.json(
+        { error: 'Doctor not found' },
+        { status: 404 }
+      )
+    }
+
     // Check if the time slot is available
     const existingAppointment = await prisma.appointment.findFirst({
       where: {
         doctorId,
         scheduledAt: {
-          gte: new Date(new Date(scheduledAt).getTime() - duration * 60000),
-          lte: new Date(new Date(scheduledAt).getTime() + duration * 60000),
+          gte: new Date(new Date(scheduledAt).getTime() - (duration || 30) * 60000),
+          lte: new Date(new Date(scheduledAt).getTime() + (duration || 30) * 60000),
         },
         status: {
           in: [AppointmentStatus.SCHEDULED, AppointmentStatus.CONFIRMED, AppointmentStatus.IN_PROGRESS],

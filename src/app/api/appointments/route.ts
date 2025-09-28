@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
-import { AppointmentStatus, AppointmentType } from '@prisma/client'
+import { AppointmentStatus, AppointmentType, Prisma } from '@prisma/client'
 
 export async function GET(request: NextRequest) {
   try {
@@ -18,15 +18,17 @@ export async function GET(request: NextRequest) {
     const role = url.searchParams.get('role')
     const status = url.searchParams.get('status') as AppointmentStatus | null
 
-    let whereClause: any = {}
+    const whereClause: Prisma.AppointmentWhereInput = {}
     
-    if (role === 'PATIENT') {
+    // Only add patientId/doctorId filters if userId and role are provided
+    if (userId && role === 'PATIENT') {
       whereClause.patientId = userId
-    } else if (role === 'DOCTOR') {
+    } else if (userId && role === 'DOCTOR') {
       whereClause.doctorId = userId
     }
 
-    if (status) {
+    // Only add status filter if status is provided and valid
+    if (status && Object.values(AppointmentStatus).includes(status)) {
       whereClause.status = status
     }
 

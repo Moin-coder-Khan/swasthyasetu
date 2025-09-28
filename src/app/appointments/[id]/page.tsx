@@ -1,4 +1,3 @@
-// src/app/appointments/[id]/page.tsx
 "use client"
 
 import { useState, useEffect } from "react"
@@ -150,7 +149,7 @@ export default function AppointmentDetailsPage() {
         <div className="text-center">
           <AlertTriangle className="h-12 w-12 text-red-500 mx-auto mb-4" />
           <h2 className="text-xl font-semibold">Appointment not found</h2>
-          <p className="text-gray-600 mb-4">The appointment you're looking for doesn't exist</p>
+          <p className="text-gray-600 mb-4">The appointment you&apos;re looking for doesn&apos;t exist</p>
           <Button onClick={() => router.push("/appointments")}>
             Back to Appointments
           </Button>
@@ -187,7 +186,7 @@ export default function AppointmentDetailsPage() {
                     {appointment.type.replace("_", " ")} Appointment
                   </CardTitle>
                   <CardDescription>
-                    {format(new Date(appointment.scheduledAt), "EEEE, MMMM d, yyyy 'at' h:mm a")}
+                    {format(new Date(appointment.scheduledAt), "EEEE, MMMM d, yyyy &apos;at&apos; h:mm a")}
                   </CardDescription>
                 </div>
                 <Badge className={getStatusColor(appointment.status)}>

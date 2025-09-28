@@ -13,19 +13,23 @@ import { Calendar, Clock, Filter, Plus, Search, Video, Phone, MapPin } from "luc
 import { AppointmentCard } from "@/components/appointments/appointment-card"
 import { Appointment, AppointmentStatus } from "@prisma/client"
 
+interface User {
+  id: string
+  name: string
+  email: string
+  image?: string | null
+  specialization?: string | null
+}
+
+interface AppointmentWithUsers extends Appointment {
+  patient: User
+  doctor: User
+}
+
 interface AppointmentsData {
-  upcoming: (Appointment & {
-    patient: { id: string; name: string; email: string; image?: string | null }
-    doctor: { id: string; name: string; email: string; image?: string | null; specialization?: string | null }
-  })[]
-  completed: (Appointment & {
-    patient: { id: string; name: string; email: string; image?: string | null }
-    doctor: { id: string; name: string; email: string; image?: string | null; specialization?: string | null }
-  })[]
-  cancelled: (Appointment & {
-    patient: { id: string; name: string; email: string; image?: string | null }
-    doctor: { id: string; name: string; email: string; image?: string | null; specialization?: string | null }
-  })[]
+  upcoming: AppointmentWithUsers[]
+  completed: AppointmentWithUsers[]
+  cancelled: AppointmentWithUsers[]
 }
 
 export default function AppointmentsPage() {
@@ -62,7 +66,7 @@ export default function AppointmentsPage() {
         ])
 
         setData({
-          upcoming: upcoming.filter((apt: Appointment) => 
+          upcoming: upcoming.filter((apt: AppointmentWithUsers) => 
             apt.status !== AppointmentStatus.COMPLETED && 
             apt.status !== AppointmentStatus.CANCELLED
           ),
@@ -95,7 +99,7 @@ export default function AppointmentsPage() {
     }
   }
 
-  const filterAppointments = (appointments: any[]) => {
+  const filterAppointments = (appointments: AppointmentWithUsers[]) => {
     if (!searchTerm) return appointments
     
     return appointments.filter(appointment => {

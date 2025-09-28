@@ -1,4 +1,3 @@
-// src/app/appointments/new/page.tsx
 "use client"
 
 import { useState, useEffect } from "react"
@@ -244,7 +243,9 @@ export default function NewAppointmentPage() {
     try {
       // Combine date and time
       const [time, period] = selectedSlot.split(' ')
-      let [hours, minutes] = time.split(':').map(Number)
+      let hours: number;
+      const minutes: number = Number(time.split(':')[1]);
+      hours = Number(time.split(':')[0]);
       
       if (period === 'PM' && hours !== 12) {
         hours += 12

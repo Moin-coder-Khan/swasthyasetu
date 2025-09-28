@@ -30,7 +30,7 @@ export function Header() {
     { href: "/appointments", label: "Appointments", icon: Calendar },
     { href: "/medical-records", label: "Health Records", icon: FileText },
     { href: "/medicine-availability", label: "Medicines", icon: Pill },
-    { href: "/symptom-checker", label: "Symptom Checker", icon: Brain },
+    
   ]
 
   return (
